@@ -1,0 +1,12 @@
+{
+  "name": "simulador-termico",
+  "version": "1.0.0",
+  "description": "Simulador de Dinámica Térmica para Racks de Alta Densidad",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --host --port 3000"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}

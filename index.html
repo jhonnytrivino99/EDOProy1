@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Dinámica Térmica</title>
+    <!-- Fuentes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX para renderizado de fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});">
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header glass-panel">
+            <h1>Simulador de Dinámica Térmica</h1>
+            <p>Monitoreo Predictivo para Racks de Alta Densidad basado en la Ley de Enfriamiento de Newton $\frac{dT}{dt} = -k(T - T_m)$</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Sidebar / Controles -->
+            <aside class="controls-panel glass-panel">
+                <h2>Parámetros del Sistema</h2>
+                
+                <div class="input-group">
+                    <label for="Tm">T. Ambiente ($T_m$) [$^\circ$C]</label>
+                    <input type="number" id="Tm" value="22" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="T0">T. Inicial CPU ($T_0$) [$^\circ$C]</label>
+                    <input type="number" id="T0" value="45" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="t1">Tiempo de Muestra ($t_1$) [min]</label>
+                    <input type="number" id="t1" value="5" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="T1">T. en Muestra ($T_1$) [$^\circ$C]</label>
+                    <input type="number" id="T1" value="55" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="Tcrit" class="warning-label">T. Fusión/Apagado ($T_{crit}$) [$^\circ$C]</label>
+                    <input type="number" id="Tcrit" value="85" step="0.1">
+                </div>
+
+                <button id="start-btn" class="btn-primary">Ejecutar Simulación</button>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <main class="dashboard">
+                <!-- Panel Superior: Alertas y Constantes -->
+                <div class="top-row">
+                    <!-- Motor Matemático -->
+                    <div class="math-panel glass-panel">
+                        <h2>Motor Matemático (PVI)</h2>
+                        <div class="math-stats">
+                            <div class="stat-box">
+                                <span class="stat-label">Const. Integración ($C$)</span>
+                                <span class="stat-value math-font" id="val-C">--</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Tasa Disipación ($k$)</span>
+                                <span class="stat-value math-font" id="val-k">--</span>
+                            </div>
+                        </div>
+                        <div class="equation-box">
+                            <span class="stat-label">Solución General Calculada:</span>
+                            <span class="equation math-font" id="val-eq">$$T(t) = T_m + C e^{-kt}$$</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Alerta -->
+                    <div class="alert-panel glass-panel" id="alert-container">
+                        <h2>Tiempo Restante para Colapso</h2>
+                        <div class="countdown-display">
+                            <span id="countdown">--:--</span>
+                        </div>
+                        <p class="alert-msg" id="alert-msg">Esperando parámetros...</p>
+                    </div>
+                </div>
+
+                <!-- Gráfica -->
+                <div class="chart-panel glass-panel">
+                    <h2>Proyección Térmica Exponencial</h2>
+                    <div class="chart-container">
+                        <canvas id="thermalChart"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
